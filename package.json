@@ -1,0 +1,55 @@
+{
+  "name": "cpu-scheduling-simulator",
+  "productName": "CPU Scheduling Simulator",
+  "version": "1.0.0",
+  "description": "Desktop CPU Scheduling Simulator for the Operating Systems Lab Design Project, UET Mardan.",
+  "author": "Department of Computer Software Engineering, UET Mardan",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "electron:dev": "concurrently -k \"vite --host 127.0.0.1 --port 5173 --strictPort\" \"wait-on tcp:127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "test": "node --test tests/algorithms.test.js",
+    "dist": "vite build && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "edu.uetmardan.cpuschedulingsimulator",
+    "productName": "CPU Scheduling Simulator",
+    "copyright": "UET Mardan - Department of Computer Software Engineering",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "artifactName": "CPU-Scheduling-Simulator-Setup-${version}.${ext}",
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CPU Scheduling Simulator"
+    }
+  }
+}
